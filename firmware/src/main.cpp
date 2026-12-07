@@ -219,10 +219,37 @@ struct DispenseResult {
 
 // --- Helper functions ---
 
+// The button task and loop() both set the LED, so a show() is never interrupted
+// half way by the other.
+SemaphoreHandle_t ledMutex = nullptr;
+
 void setLEDColor(uint8_t r, uint8_t g, uint8_t b)
 {
+  if (ledMutex)
+    xSemaphoreTake(ledMutex, portMAX_DELAY);
   rgb.setPixelColor(0, rgb.Color(r, g, b));
   rgb.show();
+  if (ledMutex)
+    xSemaphoreGive(ledMutex);
+}
+
+// Three flashes to answer something asked for at the button, then back to the
+// colour that says how the unit is connected.
+void flashLED(uint8_t r, uint8_t g, uint8_t b)
+{
+  for (int i = 0; i < 3; i++)
+  {
+    setLEDColor(r, g, b);
+    delay(250);
+    setLEDColor(0, 0, 0);
+    delay(250);
+  }
+  if (netMode == NET_AP)
+    setLEDColor(128, 0, 128);
+  else if (WiFi.status() == WL_CONNECTED)
+    setLEDColor(0, 255, 0);
+  else
+    setLEDColor(255, 165, 0); // orange, as while reconnecting
 }
 
 // --- Per-unit settings (Preferences namespace "spenser") ---
@@ -2641,6 +2668,67 @@ OtaState ota = {false, false, "", File(), 0, ""};
 unsigned long restartAt = 0;          // loop() restarts the unit when this passes
 volatile bool updateCheckRequested = false;
 volatile bool updateInstallRequested = false;
+bool buttonUpdateRequested = false;   // a 6 s hold: look, and install what is found
+
+// The button, timed in its own task. What a hold does is decided on release, and
+// the LED says which it will be while you hold, so you let go on the colour you
+// want. The task only times and shows; loop() does the work, so a dispense or a
+// restart never cuts across an HTTP request half done.
+// - short tap (50-1000 ms): dispense one dark chocolate
+// - 3 s hold, purple: reboot into AP/portal, KEEP credentials
+// - 6 s hold, cyan: look for a firmware update and install it, once
+// - 10 s hold, red: WIPE credentials + URL, reboot into AP (factory reset)
+// A count of presses would not do for the update: every short press dispenses.
+enum ButtonAction { BUTTON_NONE, BUTTON_TAP, BUTTON_PORTAL, BUTTON_UPDATE, BUTTON_WIPE };
+volatile ButtonAction buttonAction = BUTTON_NONE;
+
+void buttonTask(void *)
+{
+  const unsigned long shortPressMin = 50;
+  const unsigned long shortPressMax = 1000;
+  const unsigned long portalHold = 3000;
+  const unsigned long updateHold = 6000;
+  const unsigned long wipeHold = 10000;
+  bool pressed = false;
+  unsigned long pressStart = 0;
+  int stageShown = 0; // 0 none, 1 portal, 2 update, 3 wipe
+
+  for (;;)
+  {
+    bool down = digitalRead(buttonPin) == LOW;
+    unsigned long now = millis();
+
+    if (down && !pressed)
+    {
+      pressed = true;
+      pressStart = now;
+      stageShown = 0;
+    }
+    else if (down)
+    {
+      unsigned long held = now - pressStart;
+      int stage = held >= wipeHold ? 3 : held >= updateHold ? 2 : held >= portalHold ? 1 : 0;
+      if (stage != stageShown)
+      {
+        stageShown = stage;
+        if (stage == 1) setLEDColor(128, 0, 128); // purple = setup mode on release
+        if (stage == 2) setLEDColor(0, 255, 255); // cyan = update on release
+        if (stage == 3) setLEDColor(255, 0, 0);   // red = will wipe creds on release
+      }
+    }
+    else if (pressed)
+    {
+      pressed = false;
+      unsigned long held = now - pressStart;
+      if (held >= wipeHold) buttonAction = BUTTON_WIPE;
+      else if (held >= updateHold) buttonAction = BUTTON_UPDATE;
+      else if (held >= portalHold) buttonAction = BUTTON_PORTAL;
+      else if (held >= shortPressMin && held <= shortPressMax) buttonAction = BUTTON_TAP;
+    }
+    vTaskDelay(pdMS_TO_TICKS(20));
+  }
+}
+
 unsigned long lastUpdateCheck = 0;
 String lastUpdateResult = "never checked";
 
@@ -2802,7 +2890,8 @@ String otaStatusJson()
 // Looking and taking are deliberately separate. A check reports what is
 // waiting and stops there, because a dispenser that reboots itself in the
 // middle of somebody's afternoon is not a well behaved appliance. Set
-// updateMode=install for a unit you would rather not visit at all.
+// updateMode=install for a unit you would rather not visit at all, or hold the
+// button for six seconds to have a notify unit look and install there and then.
 
 bool fetchManifest(String &version, String &firmwareUrl, String &filesystemUrl,
                    String &notes, String &notesUrl, String &released, long &bytes)
@@ -3014,6 +3103,11 @@ void setup()
   rgb.begin();
   rgb.setBrightness(50);
   rgb.show();
+  ledMutex = xSemaphoreCreateMutex();
+
+  // Watched from its own task: loop() can be busy for many seconds with the
+  // order server, and a hold must be timed and shown while it lasts.
+  xTaskCreatePinnedToCore(buttonTask, "button", 3072, nullptr, 2, nullptr, 1);
 
   setLEDColor(255, 255, 0); // Yellow = starting up
 
@@ -4316,71 +4410,56 @@ void setup()
 
 void loop()
 {
-  // Button handling
-  // - short tap (50–1000 ms): dispense one dark chocolate
-  // - 3 s hold: reboot into AP/portal, KEEP credentials (lets user reconfigure)
-  // - 10 s hold: WIPE credentials + URL, reboot into AP (factory reset)
-  static bool buttonPressed = false;
-  static unsigned long buttonPressStart = 0;
-  static bool wipeFeedbackShown = false;
-  const unsigned long shortPressMinDuration = 50;
-  const unsigned long shortPressMaxDuration = 1000;
-  const unsigned long softResetDuration    = 3000;
-  const unsigned long factoryResetDuration = 10000;
+  // The button is timed by buttonTask; what it asked for is done here.
+  ButtonAction action = buttonAction;
+  buttonAction = BUTTON_NONE;
 
-  bool buttonState = digitalRead(buttonPin) == LOW;
-
-  if (buttonState && !buttonPressed)
+  if (action == BUTTON_WIPE)
   {
-    buttonPressed = true;
-    buttonPressStart = millis();
-    wipeFeedbackShown = false;
+    Serial.println("10s hold — wiping Wi-Fi creds + server URL, rebooting...");
+    clearWifiConfig();
+    prefs.begin("config", false);
+    prefs.remove("serverUrl");
+    prefs.end();
+    delay(500);
+    ESP.restart();
   }
-
-  // While button is held: visual feedback when crossing the 10 s threshold
-  if (buttonState && buttonPressed && !wipeFeedbackShown &&
-      millis() - buttonPressStart >= factoryResetDuration)
+  else if (action == BUTTON_UPDATE)
   {
-    setLEDColor(255, 0, 0); // red = will wipe creds on release
-    wipeFeedbackShown = true;
+    if (WiFi.status() == WL_CONNECTED)
+    {
+      Serial.println("6s hold — looking for a firmware update to install");
+      buttonUpdateRequested = true;
+    }
+    else
+    {
+      // Not left pending: an install that fires whenever the network next
+      // comes back is exactly the surprise this button exists to avoid.
+      Serial.println("6s hold — no network, so no update");
+      lastUpdateResult = "update asked for at the button, but there was no network";
+      flashLED(255, 0, 0);
+    }
   }
-
-  if (!buttonState && buttonPressed)
+  else if (action == BUTTON_PORTAL)
   {
-    unsigned long pressDuration = millis() - buttonPressStart;
-    buttonPressed = false;
-
-    if (pressDuration >= factoryResetDuration)
+    Serial.println("3s hold — rebooting into AP portal (credentials kept)...");
+    setForcePortalFlag();
+    delay(500);
+    ESP.restart();
+  }
+  else if (action == BUTTON_TAP)
+  {
+    Serial.println("Short press detected — dispensing one dark chocolate.");
+    if (inventoryDark > 0)
     {
-      Serial.println("10s hold — wiping Wi-Fi creds + server URL, rebooting...");
-      clearWifiConfig();
-      prefs.begin("config", false);
-      prefs.remove("serverUrl");
-      prefs.end();
-      delay(500);
-      ESP.restart();
+      inventoryDark--;
+      setLEDColor(128, 0, 0);
+      dispenseServo(settings.servoDark);
+      setLEDColor(netMode == NET_AP ? 128 : 0, 0, netMode == NET_AP ? 128 : 0);
     }
-    else if (pressDuration >= softResetDuration)
+    else
     {
-      Serial.println("3s hold — rebooting into AP portal (credentials kept)...");
-      setForcePortalFlag();
-      delay(500);
-      ESP.restart();
-    }
-    else if (pressDuration >= shortPressMinDuration && pressDuration <= shortPressMaxDuration)
-    {
-      Serial.println("Short press detected — dispensing one dark chocolate.");
-      if (inventoryDark > 0)
-      {
-        inventoryDark--;
-        setLEDColor(128, 0, 0);
-        dispenseServo(settings.servoDark);
-        setLEDColor(netMode == NET_AP ? 128 : 0, 0, netMode == NET_AP ? 128 : 0);
-      }
-      else
-      {
-        Serial.println("Out of dark chocolate!");
-      }
+      Serial.println("Out of dark chocolate!");
     }
   }
 
@@ -4517,6 +4596,27 @@ void loop()
   {
     updateInstallRequested = false;
     runUpdateInstall();
+  }
+
+  // Asked for at the button: look afresh rather than trust what an earlier check
+  // remembered, then take it. Someone standing at the unit is the permission, so
+  // this ignores updateMode and needs no key.
+  if (buttonUpdateRequested)
+  {
+    buttonUpdateRequested = false;
+    setLEDColor(0, 255, 255); // cyan while it looks and installs
+    runUpdateCheck();
+    updateInstallRequested = false; // updateMode=install would ask again; once is enough
+    if (!availableVersion.isEmpty())
+      runUpdateInstall();
+
+    if (restartAt == 0) // installed ones restart, and say so with the LED as they come back
+    {
+      if (lastUpdateResult.startsWith("up to date"))
+        flashLED(0, 255, 0); // green: nothing newer
+      else
+        flashLED(255, 0, 0); // red: see /ota/status for why
+    }
   }
 
   // A build that has been up for a minute with a network and a web server is
