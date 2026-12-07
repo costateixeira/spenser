@@ -1,0 +1,1640 @@
+{
+  "date" : "Mon, 07 Dec, 2026 20:59:38 +0000",
+  "doco" : "For each file: start is seconds after start activity occurred. Length = milliseconds activity took",
+  "files" : [{
+    "name" : "/fsh-generated/resources/ImplementationGuide-jct.fhir.spenser.json",
+    "size" : 16319,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 17,
+      "length" : 6
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 18,
+      "length" : 7
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 83
+    },
+    {
+      "activity" : "validate",
+      "start" : 20,
+      "length" : 1399
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 21,
+      "length" : 1
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 28
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 131
+    },
+    {
+      "activity" : "generate2",
+      "start" : 24,
+      "length" : 234
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 36,
+      "length" : 5
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 45,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ActorDefinition-OrderPlacer.json",
+    "size" : 5126,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 10
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 7
+    },
+    {
+      "activity" : "load-configure",
+      "start" : 18,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 18,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 8
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 55
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 5
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 12
+    },
+    {
+      "activity" : "generate2",
+      "start" : 24,
+      "length" : 71
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 36,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ActorDefinition-OrderServer.json",
+    "size" : 3528,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 6
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 2
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 7
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 15
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 4
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 8
+    },
+    {
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 49
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ActorDefinition-SpenserUnit.json",
+    "size" : 3503,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 6
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 2
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 18,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 6
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 12
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 5
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 10
+    },
+    {
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 48
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ActorDefinition-UnitOwner.json",
+    "size" : 3369,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 5
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 2
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 4
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 15
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 4
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 51
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ActorDefinition-UpdatePublisher.json",
+    "size" : 3420,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 5
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 2
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 18,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 12
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 4
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 8
+    },
+    {
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 57
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 36,
+      "length" : 1
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 45,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CapabilityStatement-SpenserFHIRCapabilityStatement.json",
+    "size" : 3057,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 3
+    },
+    {
+      "activity" : "loadDepInfo",
+      "start" : 18,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 23
+    },
+    {
+      "activity" : "validate",
+      "start" : 19,
+      "length" : 54
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 3
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 36
+    },
+    {
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 81
+    },
+    {
+      "activity" : "makeDependencies",
+      "start" : 32,
+      "length" : 1
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 36,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-SpenserMeds.json",
+    "size" : 3706,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 6
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 39
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 18,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 9
+    },
+    {
+      "activity" : "validate",
+      "start" : 18,
+      "length" : 706
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 21,
+      "length" : 1
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 4
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 10
+    },
+    {
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 145
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-SpenserTaskCodes.json",
+    "size" : 688,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 3
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 19,
+      "length" : 6
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 3
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 7
+    },
+    {
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 94
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 36,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/CodeSystem-SpenserUnitProperty.json",
+    "size" : 3233,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 2
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 5
+    },
+    {
+      "activity" : "validate",
+      "start" : 19,
+      "length" : 17
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 3
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 12
+    },
+    {
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 105
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Device-Spenser-E3D4.json",
+    "size" : 2442,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 18,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 152
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 12
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 8
+    },
+    {
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 54
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ExampleScenario-DirectOrderScenario.json",
+    "size" : 4764,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 11
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 29
+    },
+    {
+      "activity" : "validate",
+      "start" : 20,
+      "length" : 48
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 4
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 15
+    },
+    {
+      "activity" : "generate2",
+      "start" : 25,
+      "length" : 359
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 36,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ExampleScenario-TaskOrderScenario.json",
+    "size" : 9685,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 5
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 18,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 42
+    },
+    {
+      "activity" : "validate",
+      "start" : 20,
+      "length" : 28
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 4
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 31
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 135
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/InventoryReport-Add5Milk.json",
+    "size" : 836,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 4
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 3
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 6
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 19
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/InventoryReport-SetDarkTo17.json",
+    "size" : 838,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 3
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 18
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationDispense-DeclinedDispenseOutOfStock.json",
+    "size" : 790,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 5
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 13
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 17
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationDispense-DispenseForActionableDarkOrder.json",
+    "size" : 656,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 4
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 8
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 12
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationDispense-DispenseForDirectOrder.json",
+    "size" : 643,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 4
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 7
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 12
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationDispense-DispenseForTaskOrder.json",
+    "size" : 651,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 5
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 7
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 12
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationRequest-ActionableDarkOrder.json",
+    "size" : 752,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 6
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 11
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 25
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationRequest-ActionableDarkOrderForOneUnit.json",
+    "size" : 1092,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "checkR4R4B",
+      "start" : 18,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 6
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 12
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 17
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationRequest-PlainDarkOrderForOneUnit.json",
+    "size" : 884,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 4
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 10
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 16
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationRequest-PlainMilkOrder.json",
+    "size" : 544,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 8
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 19
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/MedicationRequest-med-request-1234.json",
+    "size" : 618,
+    "processes" : [{
+      "activity" : "load-configure",
+      "start" : 18,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 5
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 14
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-SpenserRequest.json",
+    "size" : 2095,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 5
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 17,
+      "length" : 55
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 130
+    },
+    {
+      "activity" : "validate",
+      "start" : 19,
+      "length" : 386
+    },
+    {
+      "activity" : "scanForUsageStats",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 195
+    },
+    {
+      "activity" : "generate2",
+      "start" : 26,
+      "length" : 1745
+    },
+    {
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 283
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 36,
+      "length" : 8
+    },
+    {
+      "activity" : "scanProfilesForR5",
+      "start" : 45,
+      "length" : 1
+    },
+    {
+      "activity" : "scanExamplesForR5",
+      "start" : 45,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/StructureDefinition-dispensingDevice.json",
+    "size" : 3717,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 2
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 3
+    },
+    {
+      "activity" : "generateSnapshots",
+      "start" : 17,
+      "length" : 11
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 31
+    },
+    {
+      "activity" : "validate",
+      "start" : 19,
+      "length" : 74
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 57
+    },
+    {
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 338
+    },
+    {
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 49
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 36,
+      "length" : 3
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-ConfigureSpenserE3D4.json",
+    "size" : 856,
+    "processes" : [{
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 9
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 6
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 3
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 21
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-FulfillForOneUnit.json",
+    "size" : 572,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "load",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 6
+    },
+    {
+      "activity" : "checkConformanceResources",
+      "start" : 21,
+      "length" : 1
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 6
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 1
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 14
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/Task-FulfillPlainMilkOrder.json",
+    "size" : 528,
+    "processes" : [{
+      "activity" : "loadResources",
+      "start" : 17,
+      "length" : 1
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 3
+    },
+    {
+      "activity" : "validate",
+      "start" : 21,
+      "length" : 6
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 4
+    },
+    {
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 13
+    }]
+  },
+  {
+    "name" : "fsh-generated/resources/ValueSet-SpenserMedsVS.json",
+    "size" : 441,
+    "processes" : [{
+      "activity" : "load",
+      "start" : 17,
+      "length" : 2
+    },
+    {
+      "activity" : "generateNarratives",
+      "start" : 18,
+      "length" : 37
+    },
+    {
+      "activity" : "validate",
+      "start" : 19,
+      "length" : 41
+    },
+    {
+      "activity" : "translate",
+      "start" : 21,
+      "length" : 2
+    },
+    {
+      "activity" : "generate1",
+      "start" : 22,
+      "length" : 5
+    },
+    {
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 121
+    },
+    {
+      "activity" : "generateValidationPack",
+      "start" : 36,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/includes/menu.xml",
+    "size" : 1389,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/fsh-generated/includes/fsh-link-references.md",
+    "size" : 1725,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/data/features.yml",
+    "size" : 5
+  },
+  {
+    "name" : "/input/pagecontent/fhir-intro.md",
+    "size" : 0,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/authors.md",
+    "size" : 81,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/copyright.md",
+    "size" : 0,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/translationinfo.md",
+    "size" : 516,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/assembly.md",
+    "size" : 6512,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 4
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/roadmap.md",
+    "size" : 0,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/setup.md",
+    "size" : 6638,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 4
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/firmware.md",
+    "size" : 6352,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/index.md",
+    "size" : 2281,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/hardware-bom.md",
+    "size" : 757,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/usage.md",
+    "size" : 10000,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/hardware-3ddesign.md",
+    "size" : 5518,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/interfaces.md",
+    "size" : 25838,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 5
+    }]
+  },
+  {
+    "name" : "/input/pagecontent/implementing.md",
+    "size" : 0
+  },
+  {
+    "name" : "/input/pagecontent/downloads.md",
+    "size" : 729,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/template/config",
+    "size" : 0
+  },
+  {
+    "name" : "/template/config/_config.yml",
+    "size" : 140
+  },
+  {
+    "name" : "/input/images",
+    "size" : 0
+  },
+  {
+    "name" : "/input/images/assembly-04.svg",
+    "size" : 5951,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-pin-normal.stl",
+    "size" : 19684,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-body-small-x2.stl",
+    "size" : 1201484,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 2
+    }]
+  },
+  {
+    "name" : "/input/images/assembly-11.svg",
+    "size" : 10512,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-body-small.stl",
+    "size" : 600784,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/assembly-12.svg",
+    "size" : 32380
+  },
+  {
+    "name" : "/input/images/spenser-pin.png",
+    "size" : 17457,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-pusher-small.stl",
+    "size" : 15484
+  },
+  {
+    "name" : "/input/images/assembly-02.svg",
+    "size" : 8673,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/assembly-07.svg",
+    "size" : 4243
+  },
+  {
+    "name" : "/input/images/spenser-pin-small.stl",
+    "size" : 19684,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/assembly-03.svg",
+    "size" : 2645,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-pusher.stl",
+    "size" : 4084
+  },
+  {
+    "name" : "/input/images/spenser-arm.png",
+    "size" : 127191,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/assembly-08.svg",
+    "size" : 14179
+  },
+  {
+    "name" : "/input/images/spenser-pin.stl",
+    "size" : 19684,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-pusher.png",
+    "size" : 274510,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/assembly-06.svg",
+    "size" : 8277
+  },
+  {
+    "name" : "/input/images/spenser-body.png",
+    "size" : 197933,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/assembly-01.svg",
+    "size" : 3946
+  },
+  {
+    "name" : "/input/images/spenser-arm.stl",
+    "size" : 191084,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-body.stl",
+    "size" : 73184,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-arm-normal.stl",
+    "size" : 191084
+  },
+  {
+    "name" : "/input/images/assembly-05.svg",
+    "size" : 12247,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/assembly-09.svg",
+    "size" : 9042
+  },
+  {
+    "name" : "/input/images/assembly-10.svg",
+    "size" : 4080,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-body-normal.stl",
+    "size" : 603084,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-arm-small.stl",
+    "size" : 191084,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/assembly-00.svg",
+    "size" : 22032
+  },
+  {
+    "name" : "/input/images/assembly-08b.svg",
+    "size" : 9941,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/input/images/spenser-pusher-normal.stl",
+    "size" : 15484
+  },
+  {
+    "name" : "/temp/pages/_includes/artifacts.xml",
+    "size" : 216,
+    "processes" : [{
+      "activity" : "generate2",
+      "start" : 28,
+      "length" : 1
+    }]
+  },
+  {
+    "name" : "/temp/pages/_includes/fragment-artifacts-table.html",
+    "size" : 4240
+  }]
+}

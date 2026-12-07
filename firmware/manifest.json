@@ -1,0 +1,13 @@
+{
+  "version": "1.3.0+a8a8d6a",
+  "channel": "build",
+  "released": "2026-12-07T21:02:10Z",
+  "firmware": "https://costateixeira.github.io/spenser/firmware/firmware.bin",
+  "filesystem": "https://costateixeira.github.io/spenser/firmware/spiffs.bin",
+  "firmwareSha256": "ad4d2852ce029c18c965aa9cf81cb5e8ab7ee34f769aaf1ccd09692c56f74379",
+  "filesystemSha256": "4aa16a0f439bbb4dfeb630f230a5432eb5d028f7ff1b8d4f1f4bde2d1d1057b0",
+  "firmwareBytes": 1461024,
+  "filesystemBytes": 1572864,
+  "notes": "- docs: the six-second hold that installs an update (a8a8d6a, 2026-12-07)\n- firmware: time the button in its own task (8d1c7a9, 2026-12-07)\n- firmware: note how a hand-flashed unit rejoins the published builds (e4063a2, 2026-11-28)\n- firmware: leave empty text out of the unit's report (1e1117e, 2026-11-26)\n- firmware: default to the project's order server, and mend it without its path (08e7746, 2026-11-26)\n- firmware: see and change a unit through its order server (30767dc, 2026-11-26)",
+  "notesUrl": "https://costateixeira.github.io/spenser/firmware/"
+}
