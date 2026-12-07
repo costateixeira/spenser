@@ -195,6 +195,13 @@ controle wat er klaarstaat en stopt ze daar: `/ota/status` bevat dan `updateAvai
 en `availableVersion`, het dashboard toont de melding
 "New firmware available" met een knop Install, en niets herstart ongevraagd.
 
+De andere manier om erom te vragen is bij de unit zelf. Houd de knop zes seconden
+vast, tot de led cyaan wordt, en laat los: de unit kijkt opnieuw en installeert
+wat nieuwer is, wat `updateMode` ook zegt, zonder browser en zonder sleutel. Hij
+herstart als hij iets heeft geïnstalleerd. Anders knippert de led groen als er
+niets nieuwers is, of rood als er geen netwerk was of het kijken of installeren
+mislukte, en `lastResult` in `/ota/status` zegt waarom.
+
 Een unit controleert standaard om de 15 minuten, en **onthoudt wat hij heeft gevonden**.
 De melding overleeft een stroomonderbreking, want een update die klaarstond voordat de
 stekker eruit ging, staat daarna nog steeds klaar, en een melding die bij een herstart
@@ -494,9 +501,10 @@ CORS-preflight.
   installatiepagina vanzelf opent.
 * **Serieel.** Logs op 115200 baud, inclusief elke orderzoekopdracht en elke
   terugschrijving.
-* **De knop.** Kort drukken verstrekt. Drie seconden is een soft reset. Tien seconden
-  wist de opgeslagen inloggegevens, en de led wordt rood terwijl u de knop vasthoudt,
-  om u te waarschuwen voordat u loslaat.
+* **De knop.** Kort drukken verstrekt. Vasthouden werkt pas als u loslaat, en de led
+  verandert van kleur bij elke stap: drie seconden (paars) is een soft reset naar de
+  instelmodus, zes seconden (cyaan) zoekt een firmware-update en installeert die, en
+  tien seconden (rood) wist de opgeslagen inloggegevens.
 
 ### Werken met een AI-agent {#working-with-an-ai-agent}
 

@@ -396,6 +396,13 @@ without asking, which is what you want for a unit nobody can visit. Anything
 other than the exact word install counts as notify, so a typo cannot turn a
 fleet into one that updates itself.
 
+Someone at the unit can take an update without a browser or the key: hold the
+button for six seconds, until the LED turns cyan, and let go. The unit looks
+afresh and installs whatever is newer, whatever updateMode says. It restarts if
+it installed something; otherwise the LED flashes green (nothing newer) or red
+(no network, or the look or install failed, with the reason in /ota/status as
+lastResult). With no network when you let go, nothing is left pending.
+
 To find out whether a unit is behind without touching it:
 
     GET /ota/status     ->  { "firmwareVersion": "1.1.0",
@@ -471,8 +478,10 @@ how the dashboard at / is served. OPTIONS returns 200 for CORS preflight.
 
 Not HTTP at all: it advertises itself over mDNS as spenser, serves an open
 access point with a captive portal when it has no Wi-Fi, logs to serial at
-115200 baud, and has a button. A short press dispenses, three seconds is a
-soft reset, ten seconds wipes the stored credentials.
+115200 baud, and has a button. A short press dispenses. A hold acts when you
+let go, and the LED shows what it will do: three seconds (purple) is a soft
+reset into setup mode, six seconds (cyan) looks for a firmware update and
+installs it, ten seconds (red) wipes the stored credentials.
 
 
 ## Polling

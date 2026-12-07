@@ -193,6 +193,13 @@ report what is waiting and stop there: `/ota/status` then carries
 `updateAvailable` and `availableVersion`, the dashboard shows a notice reading
 "New firmware available" with an Install button, and nothing reboots unasked.
 
+The other way to ask is at the unit. Hold the button for six seconds, until the
+LED turns cyan, and let go: the unit looks afresh and installs whatever is
+newer, whatever `updateMode` says, with no browser and no key. It restarts if it
+installed something. Otherwise the LED flashes green when there is nothing newer,
+or red when it had no network or the look or the install failed, and
+`lastResult` in `/ota/status` says why.
+
 A unit checks every 15 minutes by default, and **remembers what it found**. The notice
 survives a power cycle, because an update that was waiting before the plug came
 out is still waiting afterwards, and a notice that disappears on a restart is a
@@ -483,9 +490,10 @@ preflight.
   open network and answers every DNS name, so a phone or laptop opens the setup
   page by itself.
 * **Serial.** Logs at 115200 baud, including every order search and write-back.
-* **The button.** A short press dispenses. Three seconds is a soft reset. Ten
-  seconds wipes the stored credentials, and the LED turns red while held to warn
-  you before you let go.
+* **The button.** A short press dispenses. A hold acts when you let go, and the
+  LED changes colour as you pass each step: three seconds (purple) is a soft
+  reset into setup mode, six seconds (cyan) looks for a firmware update and
+  installs it, and ten seconds (red) wipes the stored credentials.
 
 ### Working with an AI agent
 

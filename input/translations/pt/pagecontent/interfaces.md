@@ -198,6 +198,13 @@ traz então `updateAvailable` e `availableVersion`, o painel mostra um aviso que
 diz "New firmware available" com um botão Install, e nada reinicia sem lhe ser
 pedido.
 
+A outra forma de pedir é junto da unidade. Mantenha o botão premido seis segundos,
+até o LED ficar ciano, e largue: a unidade procura de novo e instala o que houver
+de mais recente, seja qual for o `updateMode`, sem navegador e sem chave. Reinicia
+se instalou alguma coisa. Caso contrário, o LED pisca a verde quando não há nada
+mais recente, ou a vermelho quando não tinha rede ou a procura ou a instalação
+falharam, e `lastResult` em `/ota/status` diz porquê.
+
 Uma unidade verifica a cada 15 minutos por omissão, e **lembra-se do que encontrou**.
 O aviso sobrevive a um corte de energia, porque uma atualização que estava à espera
 antes de a ficha sair continua à espera depois, e um aviso que desaparece com um
@@ -498,9 +505,10 @@ para o preflight de CORS.
   configuração sozinho.
 * **Série.** Registos a 115200 baud, incluindo todas as pesquisas de prescrições e
   escritas de volta.
-* **O botão.** Uma pressão curta dispensa. Três segundos fazem um reinício suave. Dez
-  segundos apagam as credenciais guardadas, e o LED fica vermelho enquanto se mantém
-  premido, para avisar antes de o largar.
+* **O botão.** Uma pressão curta dispensa. Manter premido atua quando se larga, e o
+  LED muda de cor a cada passo: três segundos (roxo) fazem um reinício suave para o
+  modo de configuração, seis segundos (ciano) procuram uma atualização do firmware e
+  instalam-na, e dez segundos (vermelho) apagam as credenciais guardadas.
 
 ### Trabalhar com um agente de IA {#working-with-an-ai-agent}
 

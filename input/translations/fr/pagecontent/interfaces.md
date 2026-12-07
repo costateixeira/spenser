@@ -203,6 +203,14 @@ réglage par défaut, une vérification indique ce qui attend et s'arrête là :
 bord affiche un avis indiquant "New firmware available" avec un bouton Install, et
 rien ne redémarre sans qu'on l'ait demandé.
 
+L'autre façon de le demander se fait sur l'unité. Maintenez le bouton six
+secondes, jusqu'à ce que la LED passe au cyan, puis lâchez : l'unité regarde à
+nouveau et installe ce qui est plus récent, quel que soit `updateMode`, sans
+navigateur et sans clé. Elle redémarre si elle a installé quelque chose. Sinon, la
+LED clignote en vert quand il n'y a rien de plus récent, ou en rouge quand elle
+n'avait pas de réseau ou que la recherche ou l'installation a échoué, et
+`lastResult` dans `/ota/status` en donne la raison.
+
 Une unité vérifie toutes les 15 minutes par défaut, et **se souvient de ce qu'elle
 a trouvé**. L'avis survit à une coupure de courant, car une mise à jour qui
 attendait avant qu'on débranche attend encore après, et un avis qui disparaît au
@@ -511,9 +519,11 @@ renvoie `200` pour le preflight CORS.
   portable ouvre de lui-même la page de configuration.
 * **Série.** Journaux à 115200 bauds, y compris chaque recherche d'ordonnances et
   chaque écriture en retour.
-* **Le bouton.** Un appui court dispense. Trois secondes provoquent un redémarrage
-  logiciel. Dix secondes effacent les identifiants enregistrés, et la LED passe au
-  rouge pendant l'appui pour vous prévenir avant que vous ne lâchiez.
+* **Le bouton.** Un appui court dispense. Un appui long agit quand vous lâchez, et
+  la LED change de couleur à chaque étape : trois secondes (violet) provoquent un
+  redémarrage logiciel en mode configuration, six secondes (cyan) cherchent une
+  mise à jour du firmware et l'installent, et dix secondes (rouge) effacent les
+  identifiants enregistrés.
 
 ### Travailler avec un agent d'IA {#working-with-an-ai-agent}
 
